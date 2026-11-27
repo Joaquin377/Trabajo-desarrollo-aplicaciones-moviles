@@ -36,8 +36,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.Area
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.OPCIONES_ANIMO
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.Area
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.OPCIONES_ANIMO
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.DialogoAyuda
 
 @Composable

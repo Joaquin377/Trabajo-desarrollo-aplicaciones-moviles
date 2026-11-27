@@ -28,7 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoApp
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.EstadoApp
 import com.example.trabajo_desarrollo_aplicaciones_moviles.notificaciones.Recordatorios
 
 @Composable

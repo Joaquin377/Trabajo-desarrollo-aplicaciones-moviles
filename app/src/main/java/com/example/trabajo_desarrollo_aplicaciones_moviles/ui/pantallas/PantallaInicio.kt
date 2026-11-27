@@ -21,9 +21,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoApp
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoCita
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.animoDe
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.EstadoApp
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.EstadoCita
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.animoDe
 import com.example.trabajo_desarrollo_aplicaciones_moviles.dominio.Rutas
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.AvisoSeguridad
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.LogoVitairos

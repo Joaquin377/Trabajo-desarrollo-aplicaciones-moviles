@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.Recurso
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.Recurso
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.AvisoSeguridad
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.abrirUrl
 

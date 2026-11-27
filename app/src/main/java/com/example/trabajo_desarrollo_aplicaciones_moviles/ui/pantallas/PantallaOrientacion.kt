@@ -32,7 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.MensajeChat
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.MensajeChat
 import com.example.trabajo_desarrollo_aplicaciones_moviles.dominio.MotorOrientacion
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.DialogoAyuda
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.formatearHora
