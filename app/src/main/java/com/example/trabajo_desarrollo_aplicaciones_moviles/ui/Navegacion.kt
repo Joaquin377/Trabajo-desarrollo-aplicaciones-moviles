@@ -1,7 +1,12 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
+
 package com.example.trabajo_desarrollo_aplicaciones_moviles.ui
 
+
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -48,7 +53,9 @@ import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.pantallas.Pantalla
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.pantallas.PantallaRecursos
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.pantallas.PantallaAjustes
 
+
 private data class ItemNav(val route: String, val label: String, val icon: ImageVector)
+
 
 private val itemsNav = listOf(
     ItemNav(Rutas.INICIO, "Inicio", Icons.Outlined.Home),
@@ -58,11 +65,13 @@ private val itemsNav = listOf(
     ItemNav(Rutas.HISTORIAL, "Historial", Icons.Outlined.List)
 )
 
+
 private fun tituloPara(route: String?): String = when (route) {
     Rutas.RECURSOS -> "Recursos de ayuda"
     Rutas.AJUSTES -> "Ajustes"
     else -> itemsNav.firstOrNull { it.route == route }?.label ?: ""
 }
+
 
 fun NavHostController.irA(route: String) {
     navigate(route) {
@@ -71,6 +80,7 @@ fun NavHostController.irA(route: String) {
         restoreState = true
     }
 }
+
 
 @Composable
 fun AppVitairos(vm: ModeloVistaApp) {
@@ -123,8 +133,24 @@ fun AppVitairos(vm: ModeloVistaApp) {
                     }
                 }
             ) { padding ->
-                NavHost(nav, startDestination = Rutas.INICIO, modifier = Modifier.padding(padding)) {
-                    composable(Rutas.INICIO) { PantallaInicio(state, alNavegar = nav::irA) }
+                NavHost(
+                    nav,
+                    startDestination = Rutas.INICIO,
+                    modifier = Modifier.padding(padding),
+                    enterTransition = { fadeIn(animationSpec = tween(220)) },
+                    exitTransition = { fadeOut(animationSpec = tween(220)) },
+                    popEnterTransition = { fadeIn(animationSpec = tween(220)) },
+                    popExitTransition = { fadeOut(animationSpec = tween(220)) }
+                ) {
+                    composable(Rutas.INICIO) {
+                        PantallaInicio(
+                            state,
+                            alNavegar = nav::irA,
+                            alReintentarClima = vm::cargarClima,
+                            alReintentarFrase = vm::cargarFrase,
+                            alReintentarSincronizacion = vm::reintentarSincronizacion
+                        )
+                    }
                     composable(Rutas.REGISTRO) {
                         PantallaRegistro(
                             alGuardar = vm::agregarRegistro,
@@ -139,18 +165,28 @@ fun AppVitairos(vm: ModeloVistaApp) {
                             state,
                             alSolicitar = vm::solicitarCita,
                             alConfirmarDemo = vm::simularConfirmacion,
-                            alCancelar = vm::cancelarCita
+                            alCancelar = vm::cancelarCita,
+                            alEliminar = vm::eliminarCita
                         )
                     }
-                    composable(Rutas.HISTORIAL) { PantallaHistorial(state) }
+                    composable(Rutas.HISTORIAL) {
+                        PantallaHistorial(
+                            state,
+                            alEditar = vm::editarRegistro,
+                            alEliminar = vm::eliminarRegistro
+                        )
+                    }
                     composable(Rutas.RECURSOS) { PantallaRecursos(state.recursos) }
                     composable(Rutas.AJUSTES) {
                         PantallaAjustes(
                             state,
                             alCambiarRecordatorios = vm::activarRecordatorios,
-                            alRestablecer = vm::restablecerDatosPrueba
+                            alRestablecer = vm::restablecerDatosPrueba,
+                            alSincronizar = vm::reintentarSincronizacion
                         )
                     }
+
+
                 }
             }
         }
