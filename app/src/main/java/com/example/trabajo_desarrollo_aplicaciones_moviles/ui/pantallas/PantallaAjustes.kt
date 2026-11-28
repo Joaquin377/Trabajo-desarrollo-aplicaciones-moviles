@@ -1,5 +1,6 @@
 package com.example.trabajo_desarrollo_aplicaciones_moviles.ui.pantallas
 
+
 import android.Manifest
 import android.os.Build
 import android.widget.Toast
@@ -28,17 +29,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.EstadoApp
+import com.example.trabajo_desarrollo_aplicaciones_moviles.BuildConfig
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoApp
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoSincronizacion
 import com.example.trabajo_desarrollo_aplicaciones_moviles.notificaciones.Recordatorios
 
+
 @Composable
-fun PantallaAjustes(state: EstadoApp, alCambiarRecordatorios: (Boolean) -> Unit, alRestablecer: () -> Unit) {
+fun PantallaAjustes(
+    state: EstadoApp,
+    alCambiarRecordatorios: (Boolean) -> Unit,
+    alRestablecer: () -> Unit,
+    alSincronizar: () -> Unit
+) {
     val context = LocalContext.current
     var confirmReset by remember { mutableStateOf(false) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         alCambiarRecordatorios(granted)
         if (!granted) Toast.makeText(context, "Sin permiso, no se mostrarán recordatorios", Toast.LENGTH_SHORT).show()
     }
+
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -67,16 +77,33 @@ fun PantallaAjustes(state: EstadoApp, alCambiarRecordatorios: (Boolean) -> Unit,
         Text("El texto de la notificación es neutro para proteger tu privacidad en la pantalla de bloqueo.",
             style = MaterialTheme.typography.bodySmall)
 
+
+        Text("Servidor (microservicios)", style = MaterialTheme.typography.titleMedium)
+        Text("Estado: ${state.sincronizacion.label}")
+        Text("Registros: ${BuildConfig.REGISTROS_URL.ifBlank { "(ninguno)" }}", style = MaterialTheme.typography.bodySmall)
+        Text("Agenda: ${BuildConfig.AGENDA_URL.ifBlank { "(ninguno)" }}", style = MaterialTheme.typography.bodySmall)
+        if (state.pendientes.isNotEmpty()) {
+            Text("Cambios pendientes de enviar: ${state.pendientes.size}", style = MaterialTheme.typography.bodySmall)
+        }
+        OutlinedButton(
+            enabled = state.sincronizacion != EstadoSincronizacion.LOCAL &&
+                    state.sincronizacion != EstadoSincronizacion.SINCRONIZANDO,
+            onClick = alSincronizar
+        ) { Text("Sincronizar ahora") }
+
+
         Text("Datos de prueba", style = MaterialTheme.typography.titleMedium)
-        Text("Todos los datos son sintéticos y viven solo en este teléfono. Puedes restablecerlos al dataset original.")
+        Text("Los datos son sintéticos. Restablecer solo afecta a los datos de este teléfono y los devuelve al dataset original.")
         OutlinedButton(onClick = { confirmReset = true }) { Text("Restablecer datos de prueba") }
 
+
         Text("Acerca de", style = MaterialTheme.typography.titleMedium)
-        Text("VITAIROS-M · MVP académico DSY1105 · v1.0-mvp\n" +
+        Text("VITAIROS-M · DSY1105 · v2.0\n" +
                 "Sin cámara, sin ubicación, sin credenciales productivas. " +
                 "No es un producto clínico ni reemplaza la atención profesional.",
             style = MaterialTheme.typography.bodySmall)
     }
+
 
     if (confirmReset) {
         AlertDialog(
@@ -90,4 +117,9 @@ fun PantallaAjustes(state: EstadoApp, alCambiarRecordatorios: (Boolean) -> Unit,
         )
     }
 }
+
+
+
+
+
 

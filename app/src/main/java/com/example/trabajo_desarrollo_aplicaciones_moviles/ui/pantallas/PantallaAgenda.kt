@@ -1,5 +1,6 @@
 package com.example.trabajo_desarrollo_aplicaciones_moviles.ui.pantallas
 
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,24 +24,28 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.EstadoApp
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.Cita
-import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.red.EstadoCita
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoApp
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.Cita
+import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoCita
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.formatearFechaHora
+
 
 @Composable
 fun PantallaAgenda(
     state: EstadoApp,
     alSolicitar: (Cita) -> Unit,
     alConfirmarDemo: (Cita) -> Unit,
-    alCancelar: (Cita) -> Unit
+    alCancelar: (Cita) -> Unit,
+    alEliminar: (Cita) -> Unit
 ) {
     var pending by remember { mutableStateOf<Cita?>(null) }
     fun profName(a: Cita) = state.profesionales.firstOrNull { it.id == a.profesionalId }?.name ?: "Profesional"
     fun profSpec(a: Cita) = state.profesionales.firstOrNull { it.id == a.profesionalId }?.especialidad ?: ""
 
+
     val mine = state.citas.filter { it.estado != EstadoCita.DISPONIBLE }.sortedBy { it.fechaHoraMillis }
     val free = state.citas.filter { it.estado == EstadoCita.DISPONIBLE }.sortedBy { it.fechaHoraMillis }
+
 
     LazyColumn(
         Modifier.fillMaxSize().padding(16.dp),
@@ -65,6 +70,9 @@ fun PantallaAgenda(
                         if (a.estado == EstadoCita.SOLICITADA || a.estado == EstadoCita.CONFIRMADA) {
                             TextButton(onClick = { alCancelar(a) }) { Text("Cancelar") }
                         }
+                        if (a.estado == EstadoCita.CANCELADA) {
+                            TextButton(onClick = { alEliminar(a) }) { Text("Eliminar") }
+                        }
                     }
                 }
             }
@@ -85,6 +93,7 @@ fun PantallaAgenda(
         }
     }
 
+
     pending?.let { a ->
         AlertDialog(
             onDismissRequest = { pending = null },
@@ -95,3 +104,4 @@ fun PantallaAgenda(
         )
     }
 }
+
