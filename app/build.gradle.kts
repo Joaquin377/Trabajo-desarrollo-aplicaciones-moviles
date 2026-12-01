@@ -22,7 +22,7 @@ android {
     defaultConfig {
         applicationId = "com.example.trabajo_desarrollo_aplicaciones_moviles"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 2
         versionName = "2.0"
 
