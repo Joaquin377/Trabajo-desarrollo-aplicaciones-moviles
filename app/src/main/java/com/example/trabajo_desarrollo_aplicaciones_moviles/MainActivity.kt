@@ -9,6 +9,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.trabajo_desarrollo_aplicaciones_moviles.notificaciones.Recordatorios
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.ModeloVistaApp
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.AppVitairos
+import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.FabricaModeloVista
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.tema.TemaVitairos
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +19,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaVitairos {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    val vm: ModeloVistaApp = viewModel()
+                    val vm: ModeloVistaApp = viewModel(factory = FabricaModeloVista(application))
                     AppVitairos(vm)
                 }
             }

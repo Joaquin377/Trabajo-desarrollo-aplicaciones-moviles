@@ -1,8 +1,6 @@
 package com.example.trabajo_desarrollo_aplicaciones_moviles.dominio
 
 
-
-
 data class RespuestaBot(
     val text: String,
     val seguridad: Boolean = false,
@@ -10,13 +8,11 @@ data class RespuestaBot(
     val etiquetaSugerida: String? = null
 )
 
-
 /**
  * Orientación conversacional SIMULADA basada en reglas (mock del servicio de IA).
  * No diagnostica ni reemplaza atención profesional.
  */
 object MotorOrientacion {
-
 
     const val TEXTO_SEGURIDAD =
         "Gracias por contarlo. Lo que describes es importante y mereces apoyo ahora. " +
@@ -24,14 +20,11 @@ object MotorOrientacion {
                 "contacta de inmediato a una persona de confianza o a servicios de ayuda (botón \"Ayuda inmediata\"). " +
                 "Puedes llamar al 131 (emergencias de salud) o a la línea *4141 de prevención del suicidio."
 
-
     const val AVISO =
         "Orientación automatizada de prueba. No es un diagnóstico ni reemplaza a un profesional de salud."
 
-
     /** Texto limpio y rodeado de espacios para comparar palabras completas. */
     private fun preparar(input: String): String = " " + DetectorSeguridad.limpiar(input) + " "
-
 
     /**
      * Compara por palabra completa. Una clave terminada en "*" es un prefijo
@@ -41,7 +34,6 @@ object MotorOrientacion {
     private fun has(t: String, vararg claves: String): Boolean = claves.any { c ->
         if (c.endsWith("*")) t.contains(" " + c.dropLast(1)) else t.contains(" $c ")
     }
-
 
     fun responder(input: String): RespuestaBot {
         if (DetectorSeguridad.hayRiesgo(input)) return RespuestaBot(TEXTO_SEGURIDAD, seguridad = true)

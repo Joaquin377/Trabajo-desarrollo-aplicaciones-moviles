@@ -1,8 +1,6 @@
 package com.example.trabajo_desarrollo_aplicaciones_moviles.dominio
 
-
 data class DescripcionClima(val texto: String, val emoji: String)
-
 
 /**
  * Lógica pura que traduce el clima (códigos WMO de Open-Meteo) a una descripción
@@ -10,9 +8,7 @@ data class DescripcionClima(val texto: String, val emoji: String)
  */
 object Bienestar {
 
-
     const val AVISO = "Sugerencia general de autocuidado, no es una recomendación médica."
-
 
     fun describir(codigo: Int): DescripcionClima = when (codigo) {
         0 -> DescripcionClima("Despejado", "☀️")
@@ -26,11 +22,9 @@ object Bienestar {
         else -> DescripcionClima("Condición variable", "🌡️")
     }
 
-
     /** true si hay precipitación o tormenta. */
     fun hayPrecipitacion(codigo: Int): Boolean =
         codigo in 51..67 || codigo in 71..77 || codigo in 80..86 || codigo in 95..99
-
 
     fun mensaje(codigo: Int, temperaturaC: Double): String = when {
         hayPrecipitacion(codigo) ->

@@ -6,10 +6,8 @@ import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoCita
 import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.Profesional
 import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.RegistroEmocional
 
-
 /** El id local solo se envía si ya es el id numérico del servidor. */
 fun RegistroEmocional.aDto() = RegistroDto(id.toLongOrNull(), marcaTiempo, animo, area.name, nota)
-
 
 fun RegistroDto.aModelo() = RegistroEmocional(
     id = (id ?: 0L).toString(),
@@ -19,9 +17,7 @@ fun RegistroDto.aModelo() = RegistroEmocional(
     nota = nota ?: ""
 )
 
-
 fun ProfesionalDto.aModelo() = Profesional((id ?: 0L).toString(), nombre, especialidad)
-
 
 fun CitaDto.aModelo() = Cita(
     id = (id ?: 0L).toString(),

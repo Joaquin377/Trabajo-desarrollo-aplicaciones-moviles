@@ -1,6 +1,5 @@
 package com.example.trabajo_desarrollo_aplicaciones_moviles.ui.pantallas
 
-
 import android.Manifest
 import android.os.Build
 import android.widget.Toast
@@ -34,7 +33,6 @@ import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoApp
 import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoSincronizacion
 import com.example.trabajo_desarrollo_aplicaciones_moviles.notificaciones.Recordatorios
 
-
 @Composable
 fun PantallaAjustes(
     state: EstadoApp,
@@ -48,7 +46,6 @@ fun PantallaAjustes(
         alCambiarRecordatorios(granted)
         if (!granted) Toast.makeText(context, "Sin permiso, no se mostrarán recordatorios", Toast.LENGTH_SHORT).show()
     }
-
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -77,7 +74,6 @@ fun PantallaAjustes(
         Text("El texto de la notificación es neutro para proteger tu privacidad en la pantalla de bloqueo.",
             style = MaterialTheme.typography.bodySmall)
 
-
         Text("Servidor (microservicios)", style = MaterialTheme.typography.titleMedium)
         Text("Estado: ${state.sincronizacion.label}")
         Text("Registros: ${BuildConfig.REGISTROS_URL.ifBlank { "(ninguno)" }}", style = MaterialTheme.typography.bodySmall)
@@ -91,11 +87,9 @@ fun PantallaAjustes(
             onClick = alSincronizar
         ) { Text("Sincronizar ahora") }
 
-
         Text("Datos de prueba", style = MaterialTheme.typography.titleMedium)
         Text("Los datos son sintéticos. Restablecer solo afecta a los datos de este teléfono y los devuelve al dataset original.")
         OutlinedButton(onClick = { confirmReset = true }) { Text("Restablecer datos de prueba") }
-
 
         Text("Acerca de", style = MaterialTheme.typography.titleMedium)
         Text("VITAIROS-M · DSY1105 · v2.0\n" +
@@ -103,7 +97,6 @@ fun PantallaAjustes(
                 "No es un producto clínico ni reemplaza la atención profesional.",
             style = MaterialTheme.typography.bodySmall)
     }
-
 
     if (confirmReset) {
         AlertDialog(
@@ -117,9 +110,4 @@ fun PantallaAjustes(
         )
     }
 }
-
-
-
-
-
 

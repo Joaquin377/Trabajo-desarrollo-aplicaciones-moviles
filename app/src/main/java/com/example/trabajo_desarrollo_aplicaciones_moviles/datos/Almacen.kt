@@ -1,8 +1,6 @@
 package com.example.trabajo_desarrollo_aplicaciones_moviles.datos
 
-
 import android.content.Context
-
 
 /**
  * Almacén clave-valor mínimo. Separa el repositorio de SharedPreferences
@@ -16,16 +14,13 @@ interface Almacen {
     fun limpiar()
 }
 
-
 /** Implementación real sobre SharedPreferences. */
 class AlmacenPreferencias(context: Context, nombre: String = "vitairos_m_mvp") : Almacen {
     private val prefs = context.getSharedPreferences(nombre, Context.MODE_PRIVATE)
 
-
     override fun contiene(clave: String) = prefs.contains(clave)
     override fun texto(clave: String): String? = prefs.getString(clave, null)
     override fun booleano(clave: String, defecto: Boolean) = prefs.getBoolean(clave, defecto)
-
 
     override fun guardar(textos: Map<String, String>, booleanos: Map<String, Boolean>) {
         prefs.edit().apply {
@@ -33,7 +28,6 @@ class AlmacenPreferencias(context: Context, nombre: String = "vitairos_m_mvp") :
             booleanos.forEach { (k, v) -> putBoolean(k, v) }
         }.apply()
     }
-
 
     override fun limpiar() {
         prefs.edit().clear().apply()

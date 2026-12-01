@@ -1,6 +1,5 @@
 package com.example.trabajo_desarrollo_aplicaciones_moviles.ui.pantallas
 
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,7 +28,6 @@ import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.Cita
 import com.example.trabajo_desarrollo_aplicaciones_moviles.datos.EstadoCita
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.formatearFechaHora
 
-
 @Composable
 fun PantallaAgenda(
     state: EstadoApp,
@@ -42,10 +40,8 @@ fun PantallaAgenda(
     fun profName(a: Cita) = state.profesionales.firstOrNull { it.id == a.profesionalId }?.name ?: "Profesional"
     fun profSpec(a: Cita) = state.profesionales.firstOrNull { it.id == a.profesionalId }?.especialidad ?: ""
 
-
     val mine = state.citas.filter { it.estado != EstadoCita.DISPONIBLE }.sortedBy { it.fechaHoraMillis }
     val free = state.citas.filter { it.estado == EstadoCita.DISPONIBLE }.sortedBy { it.fechaHoraMillis }
-
 
     LazyColumn(
         Modifier.fillMaxSize().padding(16.dp),
@@ -93,7 +89,6 @@ fun PantallaAgenda(
         }
     }
 
-
     pending?.let { a ->
         AlertDialog(
             onDismissRequest = { pending = null },
@@ -104,4 +99,3 @@ fun PantallaAgenda(
         )
     }
 }
-

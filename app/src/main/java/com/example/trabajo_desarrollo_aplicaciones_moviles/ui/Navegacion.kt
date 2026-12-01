@@ -1,8 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-
 package com.example.trabajo_desarrollo_aplicaciones_moviles.ui
-
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -53,9 +51,7 @@ import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.pantallas.Pantalla
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.pantallas.PantallaRecursos
 import com.example.trabajo_desarrollo_aplicaciones_moviles.ui.pantallas.PantallaAjustes
 
-
 private data class ItemNav(val route: String, val label: String, val icon: ImageVector)
-
 
 private val itemsNav = listOf(
     ItemNav(Rutas.INICIO, "Inicio", Icons.Outlined.Home),
@@ -65,13 +61,11 @@ private val itemsNav = listOf(
     ItemNav(Rutas.HISTORIAL, "Historial", Icons.Outlined.List)
 )
 
-
 private fun tituloPara(route: String?): String = when (route) {
     Rutas.RECURSOS -> "Recursos de ayuda"
     Rutas.AJUSTES -> "Ajustes"
     else -> itemsNav.firstOrNull { it.route == route }?.label ?: ""
 }
-
 
 fun NavHostController.irA(route: String) {
     navigate(route) {
@@ -80,7 +74,6 @@ fun NavHostController.irA(route: String) {
         restoreState = true
     }
 }
-
 
 @Composable
 fun AppVitairos(vm: ModeloVistaApp) {
@@ -185,8 +178,6 @@ fun AppVitairos(vm: ModeloVistaApp) {
                             alSincronizar = vm::reintentarSincronizacion
                         )
                     }
-
-
                 }
             }
         }
