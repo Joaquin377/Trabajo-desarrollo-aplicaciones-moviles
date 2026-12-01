@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Regla de seguridad (Semana 15): NUNCA subir el KeyStore ni sus claves a Git
+*.jks
+*.keystore
+keystore.properties
